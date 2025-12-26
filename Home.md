@@ -74,17 +74,6 @@ await MacroManager.Open(data);
 
 ---
 
-### `MacroManager.Tools()`
-
-Opens the utility tools for the module. Currently, this opens the "Get All Macro Names" dialog, which helps you extract macro names from compendiums to build your string lists.
-
-**Syntax:**
-```javascript
-MacroManager.Tools();
-```
-
----
-
 ### `MacroManager.getAllMacroLabelsFromCompendium()`
 
 Directly opens the "Get All Macro Names" dialog. This is a helper function identical to calling `Tools()`.
