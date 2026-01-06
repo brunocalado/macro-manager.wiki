@@ -57,11 +57,11 @@ await MacroManager.Open(data);
 
 **Examples:**
 
-1. **Open a Custom List (Using UUIDs - Recommended):**
+**Open a Custom List (Using UUIDs):**
    ```javascript
    MacroManager.Open({
        title: "My Toolkit",
-       macroList: "Macro.8d8asd89sa; Compendium.dnd5e.spells.8d8asd89sa; ## Utility; Macro.9d9asd90sd",
+       macroList: "Macro.8d8asd89sa; Compendium.dnd5e.spells.8d8asd89sa;",
        persistent: true,
        settings: {
            width: 300,
@@ -70,11 +70,3 @@ await MacroManager.Open(data);
    });
    ```
 
-2. **Open a Custom List (Using Names - World Macros Only):**
-   ```javascript
-   MacroManager.Open({
-       title: "Combat Actions",
-       macroList: "Attack; Defend; ## Utility; Torch",
-       persistent: false
-   });
-   ```
