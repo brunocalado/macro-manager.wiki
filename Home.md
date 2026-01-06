@@ -35,7 +35,6 @@ await MacroManager.Open(data);
 | `macroList` | `String` | `""` | A string list of macro names separated by `;`. Use `##` prefix to create headers (e.g., `## Combat`). Ignored if `compendiumList` is provided. |
 | `compendiumList` | `String` | `undefined` | *Optional.* A string list of Compendium keys separated by `;` (e.g., `dnd5e.spells`). If present, macros are loaded from these packs instead of the world. |
 | `persistent` | `Boolean` | `true` | If `true`, the window remains open after clicking a macro. If `false`, it closes after execution. |
-| `transparent` | `Boolean` | `false` | *Optional.* If `true`, renders the window without the standard Foundry background and borders, useful for HUD-like interfaces. |
 | `settings` | `Object` | `{}` | *Optional.* Override visual settings for this specific window (see `settings` object below). |
 
 **`settings` Object Properties:**
@@ -44,8 +43,6 @@ await MacroManager.Open(data);
 | :--- | :--- | :--- | :--- |
 | `width` | `Number` | `400` | The width of the window in pixels. |
 | `fontSize` | `Number` | `16` | Font size for buttons in pixels. |
-| `headerColor` | `String` | `"#ffd43b"` | Text color for headers (Hex code). |
-| `bgHeaderColor` | `String` | `"#ffffff"` | Background color for headers (often transparent in CSS, kept for legacy support). |
 | `sort` | `Boolean` | `true` | If `true`, macros are sorted alphabetically automatically. |
 
 **Examples:**
@@ -65,10 +62,8 @@ await MacroManager.Open(data);
        title: "Spells",
        compendiumList: "dnd5e.spells; dnd5e.class-features",
        settings: { 
-           width: 500,
-           headerColor: "#ff0000"
-       },
-       transparent: true
+           width: 500
+       }
    });
    ```
 
