@@ -43,7 +43,7 @@ await MacroManager.Open(data);
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | `String` | `"Macro Manager"` | The title displayed on the window header. |
-| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. |
+| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. Use ## prefix to create headers (e.g., ## Combat;). |
 | `persistent` | `Boolean` | `true` | If `true`, the window remains open after clicking a macro. If `false`, it closes after execution. |
 | `settings` | `Object` | `{}` | *Optional.* Override visual settings for this specific window (see `settings` object below). |
 
@@ -70,3 +70,15 @@ await MacroManager.Open(data);
    });
    ```
 
+**Using a Header:**
+   ```javascript
+   MacroManager.Open({
+       title: "My Toolkit",
+       macroList: "Macro.8d8asd89sa; ## My Header; Compendium.dnd5e.spells.8d8asd89sa;",
+       persistent: true,
+       settings: {
+           width: 300,
+           fontSize: 14
+       }
+   });
+   ```
