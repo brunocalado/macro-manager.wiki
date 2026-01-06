@@ -7,7 +7,10 @@ The `Macro Manager` module exposes a global API that allows you to open custom m
 You can access the API globally using the `MacroManager` class.
 
 ```javascript
-// Open a custom window
+// Open the Visual Builder
+MacroManager.BuildMacro();
+
+// Open a custom window directly
 MacroManager.Open(data);
 ```
 
@@ -15,9 +18,20 @@ MacroManager.Open(data);
 
 ## Methods
 
+### `MacroManager.BuildMacro()`
+
+Opens the **Visual Builder** interface. This is the easiest way to create a Macro Manager. It allows you to select macros from your World or Compendiums and automatically generates a macro script for you.
+
+**Syntax:**
+```javascript
+MacroManager.BuildMacro();
+```
+
+---
+
 ### `MacroManager.Open(data)`
 
-The main method to open a Macro Manager window. It automatically detects if the request is for a custom list of macros or a list from Compendiums based on the provided data.
+Opens a custom Macro Manager window with a specific list of macros.
 
 **Syntax:**
 ```javascript
@@ -29,8 +43,7 @@ await MacroManager.Open(data);
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | `String` | `"Macro Manager"` | The title displayed on the window header. |
-| `macroList` | `String` | `""` | A string list of macro names separated by `;`. Use `##` prefix to create headers (e.g., `## Combat`). Ignored if `compendiumList` is provided. |
-| `compendiumList` | `String` | `undefined` | *Optional.* A string list of Compendium keys separated by `;` (e.g., `dnd5e.spells`). If present, macros are loaded from these packs instead of the world. |
+| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. <br>You can also use simple names for world macros, but UUIDs are safer. Use `##` prefix to create headers (e.g., `## Combat`). |
 | `persistent` | `Boolean` | `true` | If `true`, the window remains open after clicking a macro. If `false`, it closes after execution. |
 | `settings` | `Object` | `{}` | *Optional.* Override visual settings for this specific window (see `settings` object below). |
 
@@ -44,33 +57,24 @@ await MacroManager.Open(data);
 
 **Examples:**
 
-1. **Open a Custom List (Simple):**
+1. **Open a Custom List (Using UUIDs - Recommended):**
    ```javascript
    MacroManager.Open({
-       title: "Combat Actions",
-       macroList: "Attack; Defend; ## Utility; Torch; Hide",
-       persistent: true
-   });
-   ```
-
-2. **Open from Compendiums (Advanced):**
-   ```javascript
-   MacroManager.Open({
-       title: "Spells",
-       compendiumList: "dnd5e.spells; dnd5e.class-features",
-       settings: { 
-           width: 500
+       title: "My Toolkit",
+       macroList: "Macro.8d8asd89sa; Compendium.dnd5e.spells.8d8asd89sa; ## Utility; Macro.9d9asd90sd",
+       persistent: true,
+       settings: {
+           width: 300,
+           fontSize: 14
        }
    });
    ```
 
----
-
-### `MacroManager.getAllMacroLabelsFromCompendium()`
-
-Directly opens the "Get All Macro Names" dialog. This is a helper function identical to calling `Tools()`.
-
-**Syntax:**
-```javascript
-MacroManager.getAllMacroLabelsFromCompendium();
-```
+2. **Open a Custom List (Using Names - World Macros Only):**
+   ```javascript
+   MacroManager.Open({
+       title: "Combat Actions",
+       macroList: "Attack; Defend; ## Utility; Torch",
+       persistent: false
+   });
+   ```
