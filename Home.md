@@ -9,9 +9,6 @@ You can access the API globally using the `MacroManager` class.
 ```javascript
 // Open a custom window
 MacroManager.Open(data);
-
-// Open the tools dialog
-MacroManager.Tools();
 ```
 
 ---
