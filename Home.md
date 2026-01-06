@@ -43,7 +43,7 @@ await MacroManager.Open(data);
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | `String` | `"Macro Manager"` | The title displayed on the window header. |
-| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. Use ## prefix to create headers (e.g., ## Combat;). |
+| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. Use ## prefix to create folders (e.g., ## Combat;). |
 | `persistent` | `Boolean` | `true` | If `true`, the window remains open after clicking a macro. If `false`, it closes after execution. |
 | `settings` | `Object` | `{}` | *Optional.* Override visual settings for this specific window (see `settings` object below). |
 
@@ -70,15 +70,12 @@ await MacroManager.Open(data);
    });
    ```
 
-**Using a Header:**
+**Using Folders:**
    ```javascript
-   MacroManager.Open({
-       title: "My Toolkit",
-       macroList: "Macro.8d8asd89sa; ## My Header; Compendium.dnd5e.spells.8d8asd89sa;",
-       persistent: true,
-       settings: {
-           width: 300,
-           fontSize: 14
-       }
-   });
+      MacroManager.Open({
+        title: "My Custom Manager",
+        macroList: "Compendium.daggerheart-extra-content.macros.Macro.FUXtgmbsROZ9EZ64;Compendium.daggerheart-extra-content.macros.Macro.0MbYehILeRnuPP8u;## Folder 1;Compendium.daggerheart-extra-content.macros.Macro.mu2CD5fN0NvxcqYl;Compendium.daggerheart-extra-content.macros.Macro.zWi79s5QqaZnMMtX;## Folder 2;Compendium.daggerheart-extra-content.macros.Macro.w6dCoSaCPMc41uVn;Compendium.daggerheart-extra-content.macros.Macro.AksCh0ciaGx7BuyA;"
+      });
    ```
+This code will generate:
+<p align="center"><img width="900" src="docs/folderdemo.webp"></p>
