@@ -43,7 +43,7 @@ await MacroManager.Open(data);
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `title` | `String` | `"Macro Manager"` | The title displayed on the window header. |
-| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. <br>You can also use simple names for world macros, but UUIDs are safer. Use `##` prefix to create headers (e.g., `## Combat`). |
+| `macroList` | `String` | `""` | A string list of **Macro UUIDs** separated by `;`. <br>Example: `Macro.xyz123; Compendium.dnd5e.spells.abc456`. |
 | `persistent` | `Boolean` | `true` | If `true`, the window remains open after clicking a macro. If `false`, it closes after execution. |
 | `settings` | `Object` | `{}` | *Optional.* Override visual settings for this specific window (see `settings` object below). |
 
