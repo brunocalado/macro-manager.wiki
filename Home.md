@@ -1,6 +1,6 @@
 # Macro Manager - API Reference
 
-The `Macro Manager` module exposes a global API that allows you to open custom macro windows, access tools, and manage macro lists programmatically.
+The `Macro Manager` module exposes a global API.
 
 ## Global Access
 
